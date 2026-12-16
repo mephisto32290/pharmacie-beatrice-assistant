@@ -212,6 +212,8 @@
   "site": "https://www.monespacesante.fr",
   "verifie": true,
   "mss": "pharmacie.beatrice.32290.aignan@pharmacien.oc.mssante.fr",
-  "messagerie": "Medimail"
+  "messagerie": "Medimail",
+  "android": "https://play.google.com/store/apps/details?id=fr.assurancemaladie.monespacesante",
+  "ios": "https://apps.apple.com/fr/app/id1589255019"
  }
 }

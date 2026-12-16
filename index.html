@@ -74,7 +74,7 @@ th,td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line);verti
  <div class="chips" id="chips"></div>
  <form id="f"><label for="q" class="sr" hidden>Votre question</label><input id="q" placeholder="Posez votre question (ex. : pharmacie de garde ce soir)" autocomplete="off"><button>Envoyer</button></form>
  <p class="note">Cet assistant est un programme automatique : il ne donne aucun conseil sur les médicaments ou la santé. Pour toute question de santé, parlez-en au pharmacien. N'écrivez pas d'informations personnelles de santé ici.</p>
- <details id="admin"><summary>Pour la pharmacie : informations à vérifier</summary>
+ <details id="admin" hidden><summary>Pour la pharmacie : informations à vérifier</summary>
   <p class="note">Chaque réponse vient de cette fiche. Une ligne non vérifiée vient d'un annuaire en ligne et doit être confirmée avant d'ouvrir l'assistant au public.</p>
   <table class="stack"><thead><tr><th>Rubrique</th><th>Information</th><th>État</th></tr></thead><tbody id="rows"></tbody></table>
  </details>
@@ -102,6 +102,17 @@ function maintenant(){
     }
   } catch (e) {}
   return null;
+}
+// sur téléphone : la fiche de l'application dans le store (bouton « Ouvrir » si elle est installée) ; sur ordinateur : le site
+function appButton(m){
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua);
+  const store = ios ? m.ios : android ? m.android : null;
+  if (!store) return `<div class="actions"><a class="btn" href="${esc(m.site)}" target="_blank" rel="noopener">Ouvrir le site ${esc(m.service)}</a></div>`;
+  return `<div class="actions"><a class="btn" href="${esc(store)}">Ouvrir l'application ${esc(m.service)}</a>` +
+    `<a class="btn alt" href="${esc(m.site)}" target="_blank" rel="noopener">Utiliser le site</a></div>` +
+    `<div class="item">Le bouton ouvre la fiche de l'application ${ios ? 'dans l\'App Store' : 'dans Google Play'} : touchez « Ouvrir » si elle est déjà installée, sinon « Installer ».</div>`;
 }
 function rdvActions(){
   const l = D.rdv && D.rdv.lien, t = D.officine.telephone;
@@ -153,7 +164,7 @@ const A = {
       `<li>Dans « Documents », ajoutez votre ordonnance : celle déposée par votre médecin, ou une photo de l'ordonnance papier.</li>` +
       `<li>Envoyez-la à la <b>${esc(D.officine.nom || 'pharmacie')}</b>${m.pharmacien ? ' ou au pharmacien <b>' + esc(m.pharmacien) + '</b>' : ''}, à choisir dans votre historique ou par recherche.</li></ol>` +
       (m.mss ? `<div class="item">Notre adresse de messagerie sécurisée de santé : <b>${esc(m.mss)}</b><br>Elle reçoit uniquement les messages envoyés depuis ${esc(m.service)} ou une autre messagerie sécurisée de santé : un e-mail envoyé depuis une boîte ordinaire (Gmail, Orange…) n'arrivera pas.</div>` : '') +
-      `<div class="actions"><a class="btn" href="${esc(m.site)}" target="_blank" rel="noopener">Ouvrir ${esc(m.service)}</a></div>` +
+      appButton(m) +
       `<div class="item">Nous préparons votre traitement et vous prévenons s'il manque un produit. Apportez l'original de l'ordonnance papier et votre carte Vitale en venant le chercher.</div>` +
       `<div class="item"><b>N'envoyez pas d'ordonnance par e-mail ordinaire, SMS ou réseaux sociaux</b>, ni dans ce chat : ce ne sont pas des messageries sécurisées pour vos données de santé.</div>` +
       `<div class="item">Sans compte ${esc(m.service)} : apportez l'ordonnance au comptoir${t ? ', ou appelez-nous pour vérifier qu\'un produit est disponible : ' + telLink(t) : ''}.</div>`, ''];
@@ -252,6 +263,8 @@ fetch('data.json').then(r => r.json()).then(d => {
   D = d;
   if (d.officine.nom) $('title').textContent = 'L\'assistant de la ' + d.officine.nom;
   say('Bonjour ! Je suis l\'assistant automatique de la pharmacie. Je vous renseigne sur nos horaires, nos services, l\'envoi d\'ordonnance, la prise de rendez-vous, la pharmacie de garde, les professionnels de santé d\'Aignan et la mairie.\n\nJe ne donne pas de conseil sur les médicaments : pour cela, adressez-vous au pharmacien.');
+  // le panneau de vérification ne s'affiche que pour la pharmacie, avec ?admin à la fin de l'adresse
+  if (/[?&#]admin\b/.test(location.search + location.hash)) $('admin').hidden = false;
   adminRows();
 }).catch(() => say('Les informations n\'ont pas pu être chargées. Appelez la pharmacie, ou le 15 en cas d\'urgence.', 'bot', 'alert'));
 }

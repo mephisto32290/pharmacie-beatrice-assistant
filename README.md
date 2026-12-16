@@ -28,7 +28,9 @@ Il répond sur :
 
 ## Mettre à jour une information
 
-Modifier `data.json`, puis changer la date `"maj"`. Une ligne dont la valeur est `"verifie": false` affiche « (à vérifier) ». Elle fait aussi apparaître le bandeau « Version de travail » tant qu'elle n'est pas confirmée.
+Modifier `data.json`, puis changer la date `"maj"`.
+
+Le panneau « Pour la pharmacie : informations à vérifier » est masqué pour le public. Pour le voir, ajouter `?admin` à la fin de l'adresse. Une ligne dont la valeur est `"verifie": false` affiche « (à vérifier) ». Elle fait aussi apparaître le bandeau « Version de travail » tant qu'elle n'est pas confirmée.
 
 ## Tester sur son ordinateur
 
