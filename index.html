@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant de la pharmacie d'Aignan</title>
+<meta name="claude:search" content="Assistant conversationnel d'une pharmacie de village qui renseigne les clients sur les horaires, les services, la pharmacie de garde, les numéros d'urgence, les professionnels de santé du secteur et la mairie. On clique sur un bouton ou on tape une question, et l'assistant répond à partir d'une fiche d'informations validée par le pharmacien, sans intelligence artificielle générative. Aspect d'une étiquette de pharmacie, blanc, vert émeraude et rose pâle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--green:#00a86b;--pink:light-dark(#ffd6e0,#4a2430);--card:light-dark(#f3faf6,#0c241a);--mute:light-dark(#4a5a52,#a9c2b6);--line:light-dark(#cfe6da,#1d3d2e);--red:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.sos{background:var(--red);color:#fff;padding:10px 16px}
+.sos div{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.sos b{font-size:15px}
+.sos a{color:#fff;font-weight:800;text-decoration:none;font-size:18px}
+.sos span{font-size:14px;opacity:.9}
+header{background:var(--green);color:#fff}
+header div{max-width:1000px;margin:0 auto;padding:22px 16px 20px;display:flex;gap:16px;align-items:center}
+.cross{width:52px;height:52px;flex:none}
+h1{font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0}
+header p{margin:4px 0 0;font-size:16px;opacity:.95}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.draft{background:var(--pink);border-radius:10px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:340px;max-height:62vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-line}
+.bot{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.me{background:var(--green);color:#fff;align-self:flex-end}
+.msg h3{margin:0 0 4px;font-size:17px}
+.msg .item{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line)}
+.msg .item:first-of-type{border-top:0}
+.tel{font-weight:800;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:var(--bg);color:var(--ink);border:2px solid var(--green)}
+.now{font-weight:700;margin:4px 0 8px}.now.on{color:var(--green)}.now.off{color:var(--red)}
+.steps{margin:8px 0 4px 20px;padding:0}.steps li{margin:4px 0}
+.btn.off{background:transparent;color:var(--mute);border:2px dashed var(--mute);font-weight:500;font-style:italic}
+.todo{color:var(--mute);font-style:italic}
+.flag{font-size:13px;color:var(--mute)}
+.alert{border-left:5px solid var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{font:600 16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--green);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button.u{border-color:var(--red)}
+form{display:flex;gap:8px}
+input{flex:1;font:16px "Schibsted Grotesk",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+form button{font:800 16px "Schibsted Grotesk",sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--green);color:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+details{margin-top:26px;border-top:2px solid var(--line);padding-top:14px}
+summary{font-weight:800;cursor:pointer;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ok{color:var(--green);font-weight:800}.ko{color:var(--red);font-weight:800}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.chat{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="sos" role="region" aria-label="Urgences"><div>
+ <b>Urgence vitale : SAMU</b><a href="tel:15">15</a><b>Médecin de garde</b><a href="tel:116117">116 117</a><span>gratuit, cabinet fermé</span><b>Sourds et malentendants : SMS</b><a href="sms:114">114</a>
+</div></div>
+<header><div>
+ <svg class="cross" viewBox="0 0 52 52" aria-hidden="true"><rect x="18" y="4" width="16" height="44" rx="3" fill="#fff"/><rect x="4" y="18" width="44" height="16" rx="3" fill="#fff"/></svg>
+ <div><h1 id="title">L'assistant de votre pharmacie</h1><p>Horaires, services, pharmacie de garde, professionnels de santé d'Aignan et mairie.</p></div>
+</div></header>
+<main>
+ <div class="draft" id="draft" hidden></div>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <div class="chips" id="chips"></div>
+ <form id="f"><label for="q" class="sr" hidden>Votre question</label><input id="q" placeholder="Posez votre question (ex. : pharmacie de garde ce soir)" autocomplete="off"><button>Envoyer</button></form>
+ <p class="note">Cet assistant est un programme automatique : il ne donne aucun conseil sur les médicaments ou la santé. Pour toute question de santé, parlez-en au pharmacien. N'écrivez pas d'informations personnelles de santé ici.</p>
+ <details id="admin"><summary>Pour la pharmacie : informations à vérifier</summary>
+  <p class="note">Chaque réponse vient de cette fiche. Une ligne non vérifiée vient d'un annuaire en ligne et doit être confirmée avant d'ouvrir l'assistant au public.</p>
+  <table class="stack"><thead><tr><th>Rubrique</th><th>Information</th><th>État</th></tr></thead><tbody id="rows"></tbody></table>
+ </details>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
+let D = null;
+const TODO = '<span class="todo">à compléter par la pharmacie</span>';
+const telLink = t => t ? `<a class="tel" href="tel:${esc(t.replace(/\s/g, ''))}">${esc(t)}</a>` : '<span class="todo">numéro à compléter</span>';
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const hfr = h => { const [a, b] = h.split(':'); return `${+a} h${b === '00' ? '' : ' ' + b}`; };
+// ouvert ou fermé en ce moment, à l'heure de Paris (sans tenir compte des jours fériés)
+function maintenant(){
+  const g = D.officine.grille; if (!g) return null;
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), hm = `${p.hour}:${p.minute}`;
+    for (const [a, b] of g[day] || []) if (hm >= a && hm < b) return {ouvert: true, texte: `Ouverte en ce moment, jusqu'à ${hfr(b)} (horaires habituels, hors jours fériés).`};
+    for (let i = 0; i < 8; i++) {
+      const d = (day + i) % 7, next = (g[d] || []).find(([a]) => i > 0 || a > hm);
+      if (next) return {ouvert: false, texte: `Fermée en ce moment. Réouverture ${i === 0 ? 'aujourd\'hui' : i === 1 ? 'demain' : JOURS[d]} à ${hfr(next[0])} (horaires habituels, hors jours fériés).`};
+    }
+  } catch (e) {}
+  return null;
+}
+function rdvActions(){
+  const l = D.rdv && D.rdv.lien, t = D.officine.telephone;
+  const online = l && /^https:\/\//.test(l)
+    ? `<a class="btn" href="${esc(l)}" target="_blank" rel="noopener">Réserver en ligne${D.rdv.outil ? ' (' + esc(D.rdv.outil) + ')' : ''}</a>`
+    : '';
+  const call = t ? `<a class="btn alt" href="tel:${esc(t.replace(/\s/g, ''))}">Appeler la pharmacie : ${esc(t)}</a>`
+    : '<span class="btn off">Téléphone de la pharmacie à compléter</span>';
+  return `<div class="actions">${online}${call}</div>`;
+}
+const flag = o => o && o.verifie === false ? ' <span class="flag">(à vérifier)</span>' : '';
+
+function say(html, who = 'bot', cls = ''){
+  const d = document.createElement('div'); d.className = `msg ${who} ${cls}`; d.innerHTML = html;
+  $('chat').appendChild(d); $('chat').scrollTop = $('chat').scrollHeight;
+}
+function me(text){ const d = document.createElement('div'); d.className = 'msg me'; d.textContent = text; $('chat').appendChild(d); }
+
+const A = {
+  urgence(){
+    return [`<h3>En cas d'urgence, appelez tout de suite</h3>` + D.urgences.map(u =>
+      `<div class="item">${telLink(u.num)} · <b>${esc(u.label)}</b>${flag(u)}<br>${esc(u.quand)}</div>`).join(''), 'alert'];
+  },
+  medical(){
+    const t = D.officine.telephone;
+    return [`<h3>Je ne peux pas répondre aux questions de santé</h3>Pour un médicament, un symptôme ou un traitement, demandez conseil au pharmacien : au comptoir ou par téléphone ${t ? telLink(t) : '(' + TODO + ')'}.<br><br>Besoin d'un médecin quand le cabinet est fermé : ${telLink('116 117')} (gratuit). Urgence vitale : ${telLink('15')}.`, ''];
+  },
+  garde(){
+    const g = D.garde, gd = g.gendarmerie;
+    return [`<h3>Trouver la pharmacie de garde</h3>La nuit, le dimanche et les jours fériés, une pharmacie du secteur assure la garde.` +
+      `<div class="item">Par téléphone : ${telLink(g.telephone)} (${esc(g.cout)})</div>` +
+      `<div class="item">Sur internet : <a href="${esc(g.site)}">${esc(g.site.replace('https://', ''))}</a></div>` +
+      `<div class="item">Ou la gendarmerie d'Aignan : ${telLink(gd.tel)}${flag(gd)}<br>${esc(gd.adresse)}</div>` +
+      `<div class="item">La nuit, la pharmacie de garde demande souvent l'ordonnance. Pour joindre un médecin de garde : ${telLink('116 117')} (gratuit). Si l'état de la personne est grave, appelez le ${telLink('15')}. Je ne donne pas de conseil de santé : le pharmacien de garde vous répondra.</div>`, ''];
+  },
+  horaires(){
+    const o = D.officine, now = maintenant();
+    return [`<h3>Horaires de la pharmacie</h3>${now ? '<div class="now ' + (now.ouvert ? 'on' : 'off') + '">' + esc(now.texte) + '</div>' : ''}${o.horaires ? esc(o.horaires) : TODO}<div class="item">En dehors de ces horaires : demandez « pharmacie de garde ».</div>`, ''];
+  },
+  services(){
+    const s = D.officine.services;
+    return [`<h3>Les services de la pharmacie</h3>` + (s.length ? s.map(x => `<div class="item"><b>${esc(x.nom)}</b>${x.detail ? '<br>' + esc(x.detail) : ''}${x.liste ? '<ul class="steps">' + x.liste.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' : ''}</div>`).join('') : TODO) +
+      `<div class="item">Prendre rendez-vous :${rdvActions()}</div>`, ''];
+  },
+  ordonnance(){
+    const m = D.ordonnance, t = D.officine.telephone;
+    return [`<h3>Envoyer votre ordonnance à la pharmacie</h3>Utilisez la messagerie sécurisée de <b>${esc(m.service)}</b>, le service gratuit de l'Assurance Maladie :` +
+      `<ol class="steps"><li>Ouvrez l'application ou le site ${esc(m.service)} (connexion avec votre compte, à activer une fois avec votre carte Vitale).</li>` +
+      `<li>Dans « Documents », ajoutez votre ordonnance : celle déposée par votre médecin, ou une photo de l'ordonnance papier.</li>` +
+      `<li>Envoyez-la à la <b>${esc(D.officine.nom || 'pharmacie')}</b>${m.pharmacien ? ' ou au pharmacien <b>' + esc(m.pharmacien) + '</b>' : ''}, à choisir dans votre historique ou par recherche.</li></ol>` +
+      (m.mss ? `<div class="item">Notre adresse de messagerie sécurisée de santé : <b>${esc(m.mss)}</b><br>Elle reçoit uniquement les messages envoyés depuis ${esc(m.service)} ou une autre messagerie sécurisée de santé : un e-mail envoyé depuis une boîte ordinaire (Gmail, Orange…) n'arrivera pas.</div>` : '') +
+      `<div class="actions"><a class="btn" href="${esc(m.site)}" target="_blank" rel="noopener">Ouvrir ${esc(m.service)}</a></div>` +
+      `<div class="item">Nous préparons votre traitement et vous prévenons s'il manque un produit. Apportez l'original de l'ordonnance papier et votre carte Vitale en venant le chercher.</div>` +
+      `<div class="item"><b>N'envoyez pas d'ordonnance par e-mail ordinaire, SMS ou réseaux sociaux</b>, ni dans ce chat : ce ne sont pas des messageries sécurisées pour vos données de santé.</div>` +
+      `<div class="item">Sans compte ${esc(m.service)} : apportez l'ordonnance au comptoir${t ? ', ou appelez-nous pour vérifier qu\'un produit est disponible : ' + telLink(t) : ''}.</div>`, ''];
+  },
+  teleconsult(){
+    const x = D.officine.services.find(v => /téléconsultation/i.test(v.nom)), t = D.officine.telephone;
+    if (!x) return A.services();
+    return [`<h3>${esc(x.nom)}</h3>${esc(x.detail || '')}` +
+      `<div class="actions">${t ? `<a class="btn" href="tel:${esc(t.replace(/\s/g, ''))}">Appeler la pharmacie : ${esc(t)}</a>` : ''}</div>` +
+      `<div class="item">Vous pouvez aussi demander au comptoir.</div>`, ''];
+  },
+  rdv(){
+    const s = D.officine.services.filter(x => x.rdv);
+    return [`<h3>Prendre rendez-vous à la pharmacie</h3>Sur rendez-vous : ${s.length ? s.map(x => esc(x.nom.toLowerCase())).join(', ') : TODO}.` +
+      rdvActions() +
+      `<div class="item">Vous pouvez aussi passer au comptoir. En réservant, indiquez seulement le service souhaité : vous parlerez de votre santé avec le pharmacien.</div>` +
+      `<div class="item">Pour un rendez-vous chez le médecin, le dentiste, un infirmier ou un kiné, choisissez sa profession ci-dessous et appelez son cabinet.</div>`, ''];
+  },
+  contact(){
+    const o = D.officine;
+    return [`<h3>Nous trouver et nous joindre</h3><div class="item">${o.nom ? '<b>' + esc(o.nom) + '</b><br>' : ''}${o.adresse ? esc(o.adresse) : TODO}</div><div class="item">Téléphone : ${o.telephone ? telLink(o.telephone) : TODO}${o.email ? '<br>Courriel : <a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a> (pas d\'ordonnance par courriel : demandez « Envoyer une ordonnance »)' : ''}</div>`, ''];
+  },
+  mairie(){
+    const m = D.mairie;
+    return [`<h3>${esc(m.nom)}</h3>${flag(m)}<div class="item">${esc(m.adresse)}</div><div class="item">Téléphone : ${telLink(m.tel)}<br>Courriel : ${esc(m.email)}</div><div class="item">Ouverte ${esc(m.horaires)}</div>`, ''];
+  },
+};
+const PRO = {medecin: 'Médecins', infirmier: 'Infirmières et infirmiers', dentiste: 'Dentistes', kine: 'Kinésithérapeutes'};
+for (const k in PRO) A[k] = () => {
+  const L = D.professionnels[k] || [];
+  let h = `<h3>${PRO[k]} à Aignan</h3>` + (L.length ? L.map(p => `<div class="item"><b>${esc(p.nom)}</b>${flag(p)}<br>${p.adresse ? esc(p.adresse) + '<br>' : ''}${telLink(p.tel)}</div>`).join('') : TODO);
+  h += `<div class="item">Pour un rendez-vous, appelez directement le cabinet.</div>`;
+  if (k === 'medecin') h += `<div class="item">Le soir, la nuit, le week-end ou un jour férié, quand le cabinet est fermé : médecin de garde au ${telLink('116 117')} (gratuit). Urgence vitale : ${telLink('15')}.</div>`;
+  if (k === 'dentiste') h += `<div class="item">Urgence dentaire le dimanche ou un jour férié : appelez le ${telLink('15')}, qui vous orientera.</div>`;
+  return [h, ''];
+};
+A.menu = () => ['Je peux vous renseigner sur les sujets ci-dessous. Choisissez un bouton ou reformulez votre question.', ''];
+
+// ordre de priorité : urgence, puis garde, puis questions de santé, puis le reste
+const RULES = [
+  ['urgence', ['urgence', 'urgent', 'samu', 'pompier', 'malaise', 'inconscient', 'respir', 'etouff', 'poitrine', 'avc', 'paralys', 'saign', 'hemorrag', 'accident', 'convuls', 'overdose', 'intoxi', 'empoison', 'avale', 'suicid', 'me tuer', 'en finir', 'brule', 'chute', 'tombe']],
+  ['garde', ['garde', 'nuit', 'dimanche', 'ferie', 'week-end', 'weekend', '3237', 'ce soir', 'fermee']],
+  ['ordonnance', ['ordonnance', 'ordo ', 'prescription', 'mon espace sante', 'envoyer une photo', 'scanner']],
+  ['teleconsult', ['teleconsult', 'tele-consult', 'tele consult', 'borne', 'cabine', 'dermato', 'pneumo', 'visio']],
+  ['rdv', ['rendez-vous', 'rendez vous', 'rdv', 'reserver', 'reservation', 'creneau', 'prendre un rendez']],
+  ['medical', ['medicament', 'dose', 'dosage', 'posologie', 'comprime', 'gelule', 'sirop', 'effet', 'interaction', 'contre-indi', 'enceinte', 'grossesse', 'allait', 'fievre', 'douleur', 'mal a', 'mal au', 'symptome', 'antibio', 'doliprane', 'paracetamol', 'ibuprofene', 'traitement', 'maladie', 'tension', 'diabete', 'allergi', 'je peux prendre', 'combien de fois']],
+  ['medecin', ['medecin', 'docteur', 'generaliste', 'consultation', '116']],
+  ['infirmier', ['infirmi', 'piqure', 'pansement', 'prise de sang', 'soins a domicile']],
+  ['dentiste', ['dentiste', 'dent', 'dentaire']],
+  ['kine', ['kine', 'kinesi', 'reeducation']],
+  ['mairie', ['mairie', 'maire', 'etat civil', 'identite', 'passeport']],
+  ['services', ['service', 'propose', 'vaccin', 'trod', 'angine', 'cystite', 'covid', 'grippe', 'vrs', 'depistage', 'colorectal', 'colon', 'cancer', 'kit', 'test', 'entretien', 'bilan', 'location', 'materiel', 'livraison', 'commande']],
+  ['horaires', ['horaire', 'heure', 'ouvert', 'ouvre', 'ferme', 'quand']],
+  ['contact', ['adresse', 'telephone', 'numero', 'joindre', 'contacter', 'appeler la pharmacie', 'ou etes', 'trouver la pharmacie', 'venir', 'parking']],
+];
+function route(text){
+  const t = ' ' + norm(text) + ' ';
+  const hit = k => RULES.find(r => r[0] === k)[1].some(w => t.includes(w));
+  for (const [k, words] of RULES) if (words.some(w => t.includes(w))) {
+    // un rendez-vous chez un autre professionnel : on montre ce professionnel
+    if (k === 'garde' && /medecin|docteur|generaliste/.test(t)) return 'medecin';
+    if (k === 'rdv') { const pro = ['medecin', 'dentiste', 'kine', 'infirmier'].find(hit); if (pro) return pro; }
+    return k;
+  }
+  return 'menu';
+}
+function answer(key, label){
+  if (label) me(label);
+  const [html, cls] = A[key]();
+  say(html, 'bot', cls);
+}
+const CHIPS = [['urgence', 'Urgences', 'u'], ['garde', 'Pharmacie de garde'], ['horaires', 'Horaires'], ['services', 'Nos services'], ['ordonnance', 'Envoyer une ordonnance'], ['rdv', 'Prendre rendez-vous'], ['contact', 'Nous joindre'],
+  ['medecin', 'Médecins'], ['infirmier', 'Infirmiers'], ['dentiste', 'Dentistes'], ['kine', 'Kinés'], ['mairie', 'Mairie']];
+
+function adminRows(){
+  const R = [], st = v => v === false ? '<span class="ko">à vérifier</span>' : '<span class="ok">validé</span>';
+  const o = D.officine;
+  R.push(['Pharmacie', 'Nom, adresse, téléphone', (o.nom && o.adresse && o.telephone) ? st(true) : '<span class="ko">à compléter</span>']);
+  R.push(['Pharmacie', 'Horaires', o.horaires ? st(true) : '<span class="ko">à compléter</span>']);
+  R.push(['Pharmacie', 'Services', o.services.length ? st(true) : '<span class="ko">à compléter</span>']);
+  R.push(['Ordonnances', 'Boîte de messagerie sécurisée (MSSanté) de la pharmacie active, trouvable dans Mon espace santé et relevée chaque jour', st(D.ordonnance.verifie)]);
+  R.push(['Mairie', esc(D.mairie.tel + ', ' + D.mairie.horaires), st(D.mairie.verifie)]);
+  R.push(['Garde', esc('3237 et gendarmerie ' + D.garde.gendarmerie.tel), st(D.garde.gendarmerie.verifie)]);
+  for (const u of D.urgences) if (u.verifie === false) R.push(['Urgences', esc(u.label + ' ' + u.num), st(false)]);
+  for (const k in PRO) for (const p of D.professionnels[k]) R.push([PRO[k], esc(p.nom + (p.adresse ? ', ' + p.adresse : '')) + (p.tel ? ', ' + esc(p.tel) : ', téléphone manquant'), st(p.verifie)]);
+  $('rows').innerHTML = R.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  const n = R.filter(r => /ko/.test(r[2])).length;
+  if (n) { $('draft').hidden = false; $('draft').textContent = `Version de travail, mise à jour du ${D.maj.split('-').reverse().join('/')} : ${n} informations restent à compléter ou à vérifier par la pharmacie avant de diffuser cet assistant.`; }
+}
+
+$('chips').innerHTML = CHIPS.map(c => `<button type="button" class="${c[2] || ''}" data-k="${c[0]}">${c[1]}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b && D) answer(b.dataset.k, b.textContent); });
+$('f').addEventListener('submit', e => { e.preventDefault(); const v = $('q').value.trim(); if (!v || !D) return; me(v); $('q').value = ''; answer(route(v)); });
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d;
+  if (d.officine.nom) $('title').textContent = 'L\'assistant de la ' + d.officine.nom;
+  say('Bonjour ! Je suis l\'assistant automatique de la pharmacie. Je vous renseigne sur nos horaires, nos services, l\'envoi d\'ordonnance, la prise de rendez-vous, la pharmacie de garde, les professionnels de santé d\'Aignan et la mairie.\n\nJe ne donne pas de conseil sur les médicaments : pour cela, adressez-vous au pharmacien.');
+  adminRows();
+}).catch(() => say('Les informations n\'ont pas pu être chargées. Appelez la pharmacie, ou le 15 en cas d\'urgence.', 'bot', 'alert'));
+}
+</script>
+</body>
+</html>

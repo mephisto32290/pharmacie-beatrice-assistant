@@ -1,0 +1,217 @@
+{
+ "maj": "2026-12-16",
+ "officine": {
+  "nom": "Pharmacie Béatrice",
+  "adresse": "9 rue du Duc-de-Bouillon, 32290 Aignan",
+  "telephone": "05 62 09 25 37",
+  "horaires": "Du lundi au vendredi : de 9 h à 12 h 30 et de 14 h 30 à 19 h. Le samedi : de 9 h à 12 h 30. Fermée le samedi après-midi et le dimanche.",
+  "services": [
+   {
+    "nom": "Vaccination",
+    "detail": "À partir de 11 ans, avec ou sans ordonnance. Sur rendez-vous.",
+    "rdv": true
+   },
+   {
+    "nom": "Entretiens pharmaceutiques et bilan de médication",
+    "detail": "Un temps d'échange avec le pharmacien sur vos traitements, sur rendez-vous.",
+    "rdv": true
+   },
+   {
+    "nom": "Tests et dépistages",
+    "detail": "Sur rendez-vous :",
+    "liste": [
+     "Angine (test rapide TROD) : sans ordonnance à partir de 10 ans ; avant 10 ans, sur ordonnance.",
+     "Cystite : pour les femmes de 16 à 65 ans.",
+     "Covid-19, grippe et VRS (virus respiratoire syncytial)."
+    ],
+    "rdv": true
+   },
+   {
+    "nom": "Dépistage du cancer colorectal",
+    "detail": "Nous vous remettons le kit de dépistage, à faire chez vous, pour les personnes de 50 à 74 ans. Demandez-le au comptoir."
+   },
+   {
+    "nom": "Location et essayage de matériel",
+    "detail": "Bas de contention, matériel médical : sur rendez-vous.",
+    "rdv": true
+   },
+   {
+    "nom": "Borne de téléconsultation",
+    "detail": "Pour une téléconsultation avec un dermatologue ou un pneumologue, adressez-vous à la pharmacie : nous prenons rendez-vous pour vous.",
+    "rdv": true
+   }
+  ],
+  "email": "pharmaciebeatrice32@gmail.com",
+  "grille": {
+   "1": [
+    [
+     "09:00",
+     "12:30"
+    ],
+    [
+     "14:30",
+     "19:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "12:30"
+    ],
+    [
+     "14:30",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "12:30"
+    ],
+    [
+     "14:30",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "12:30"
+    ],
+    [
+     "14:30",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "12:30"
+    ],
+    [
+     "14:30",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "12:30"
+    ]
+   ]
+  }
+ },
+ "urgences": [
+  {
+   "num": "15",
+   "label": "SAMU",
+   "quand": "urgence médicale : malaise, douleur dans la poitrine, difficulté à respirer, perte de connaissance"
+  },
+  {
+   "num": "116 117",
+   "label": "Médecin de garde",
+   "quand": "besoin d'un médecin le soir, la nuit, le week-end ou un jour férié, quand le cabinet est fermé ; appel gratuit"
+  },
+  {
+   "num": "112",
+   "label": "Numéro d'urgence européen",
+   "quand": "toute urgence, depuis n'importe quel téléphone"
+  },
+  {
+   "num": "18",
+   "label": "Pompiers",
+   "quand": "incendie, accident, personne en danger"
+  },
+  {
+   "num": "17",
+   "label": "Police ou gendarmerie",
+   "quand": "agression, danger immédiat"
+  },
+  {
+   "num": "114",
+   "label": "Urgences par SMS",
+   "quand": "pour les personnes sourdes, malentendantes ou qui ne peuvent pas parler"
+  },
+  {
+   "num": "3114",
+   "label": "Prévention du suicide",
+   "quand": "idées suicidaires, ou inquiétude pour un proche, 24 h/24"
+  },
+  {
+   "num": "05 61 77 74 47",
+   "label": "Centre antipoison de Toulouse",
+   "quand": "intoxication, produit avalé par erreur",
+   "verifie": true
+  }
+ ],
+ "garde": {
+  "telephone": "3237",
+  "cout": "0,35 € la minute",
+  "site": "https://www.3237.fr",
+  "gendarmerie": {
+   "nom": "Brigade de gendarmerie d'Aignan",
+   "adresse": "Avenue de la Libération, 32290 Aignan",
+   "tel": "05 62 03 76 00",
+   "verifie": true
+  }
+ },
+ "mairie": {
+  "nom": "Mairie d'Aignan",
+  "adresse": "Place du Colonel-Parisot, 32290 Aignan",
+  "tel": "05 62 09 24 11",
+  "email": "aignan@wanadoo.fr",
+  "horaires": "du lundi au vendredi, de 8 h 30 à 12 h 30 et de 14 h à 16 h 30",
+  "verifie": true
+ },
+ "professionnels": {
+  "medecin": [
+   {
+    "nom": "Dr Patrice Reinert, médecin généraliste",
+    "adresse": "7 place du Colonel-Parisot, Aignan",
+    "tel": "05 62 09 99 57"
+   }
+  ],
+  "infirmier": [
+   {
+    "nom": "Cabinet infirmier France Jeunehomme et Philippe Marciano",
+    "adresse": null,
+    "tel": "05 62 09 28 28"
+   },
+   {
+    "nom": "Sylvie Dupouy, infirmière",
+    "adresse": null,
+    "tel": "07 89 57 12 73"
+   },
+   {
+    "nom": "Sophie Richard, infirmière",
+    "adresse": null,
+    "tel": "06 82 02 88 44"
+   }
+  ],
+  "dentiste": [
+   {
+    "nom": "Dr Mihaela Yaneva, chirurgien-dentiste",
+    "adresse": "5 place du Colonel-Parisot, Aignan",
+    "tel": "07 53 06 81 04"
+   }
+  ],
+  "kine": [
+   {
+    "nom": "Cabinet de kinésithérapie : Alba Puig Canton et Felipe Teruel Martinez",
+    "adresse": "10 avenue du Docteur-Dousset, Aignan",
+    "tel": "09 67 49 35 91"
+   }
+  ]
+ },
+ "rdv": {
+  "lien": null,
+  "outil": null
+ },
+ "ordonnance": {
+  "service": "Mon espace santé",
+  "site": "https://www.monespacesante.fr",
+  "verifie": true,
+  "mss": "pharmacie.beatrice.32290.aignan@pharmacien.oc.mssante.fr",
+  "messagerie": "Medimail"
+ }
+}
